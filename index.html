@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>天津市欣博网络科技有限公司 | 领先的物联网(IoT)与数字化解决方案</title>
+    <meta name="description" content="天津市欣博网络科技有限公司专注物联网技术，提供从硬件感知到云端分析的一站式解决方案。">
+    
+    <!-- 引入 Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- 引入 FontAwesome 图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- 引入 AOS 动画库样式 -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- 配置自定义颜色 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            500: '#14b8a6', // 主色调：翡翠青
+                            600: '#0d9488',
+                            800: '#115e59',
+                            900: '#134e4a',
+                        },
+                        accent: {
+                            500: '#f97316', // 强调色：活力橙
+                            600: '#ea580c',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* 细节微调 */
+        body { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+        .clip-path-slant {
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+        }
+        .hero-bg {
+            background-image: linear-gradient(to right bottom, rgba(13, 148, 136, 0.9), rgba(17, 94, 89, 0.8)), url('https://picsum.photos/seed/iot_hero/1920/1080');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* 视差滚动效果 */
+        }
+        .hover-lift {
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .hover-lift:hover {
+            transform: translateY(-8px);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-700 antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- 1. 顶部通栏 (联系信息) -->
+    <div class="bg-brand-900 text-white text-xs py-2 hidden md:block">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <div class="flex space-x-6">
+                <span><i class="fa-solid fa-phone mr-2"></i>17892573867</span>
+                <span><i class="fa-solid fa-envelope mr-2"></i>dev@tjxinbo.casa</span>
+            </div>
+            <div class="flex space-x-4">
+                <a href="#" class="hover:text-accent-500 transition">新闻动态</a>
+                <a href="#" class="hover:text-accent-500 transition">技术支持</a>
+                <a href="#" class="hover:text-accent-500 transition">员工登录</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. 导航栏 (白色投影风格) -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm transition-all duration-300">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- LOGO -->
+            <a href="#" class="flex items-center gap-2 group">
+                <div class="w-10 h-10 bg-brand-600 rounded-lg flex items-center justify-center text-white text-xl transform group-hover:rotate-12 transition-transform">
+                    <i class="fa-solid fa-network-wired"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-bold text-slate-800 tracking-tight leading-none">天津欣博 TJ XINBO</h1>
+                </div>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden lg:flex space-x-8 font-medium text-slate-600">
+                <a href="#home" class="hover:text-brand-600 transition-colors py-2 border-b-2 border-transparent hover:border-brand-600">首页</a>
+                <a href="#products" class="hover:text-brand-600 transition-colors py-2 border-b-2 border-transparent hover:border-brand-600">核心产品</a>
+                <a href="#solutions" class="hover:text-brand-600 transition-colors py-2 border-b-2 border-transparent hover:border-brand-600">解决方案</a>
+                <a href="#about" class="hover:text-brand-600 transition-colors py-2 border-b-2 border-transparent hover:border-brand-600">关于我们</a>
+                <a href="#contact" class="hover:text-brand-600 transition-colors py-2 border-b-2 border-transparent hover:border-brand-600">联系我们</a>
+            </nav>
+
+            <!-- CTA Button -->
+            <div class="hidden lg:block">
+                <a href="#contact" class="px-6 py-2.5 bg-brand-600 hover:bg-brand-700 text-white rounded-full font-bold shadow-lg shadow-brand-500/30 transition-all transform hover:scale-105">
+                    免费咨询方案
+                </a>
+            </div>
+
+            <!-- Mobile Menu Btn -->
+            <button class="lg:hidden text-2xl text-slate-700">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- 3. Hero 区域 (渐变叠加+视差) -->
+    <section id="home" class="hero-bg min-h-[600px] md:h-[85vh] flex items-center relative clip-path-slant pb-20">
+        <div class="container mx-auto px-6 relative z-10 text-white">
+            <div class="max-w-3xl" data-aos="fade-up">
+                <div class="inline-block px-4 py-1 border border-white/30 rounded-full bg-white/10 backdrop-blur mb-6 text-sm font-medium">
+                    ✨ 赋能万物互联 · 开启数字新纪元
+                </div>
+                <h2 class="text-5xl md:text-7xl font-extrabold leading-tight mb-6">
+                    让每一次连接<br>都创造<span class="text-accent-500">商业价值</span>
+                </h2>
+                <p class="text-lg md:text-xl text-brand-50 mb-10 leading-relaxed max-w-2xl">
+                    天津市欣博网络科技有限公司致力于为企业提供端到端的物联网解决方案。
+                    从边缘感知到云端决策，我们助您构建更智慧的未来。
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#solutions" class="px-8 py-4 bg-white text-brand-600 font-bold rounded-lg shadow-xl hover:bg-slate-100 transition-colors text-center">
+                        探索行业方案
+                    </a>
+                    <a href="#contact" class="px-8 py-4 bg-accent-500 text-white font-bold rounded-lg shadow-xl hover:bg-accent-600 transition-colors text-center flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-play"></i> 预约演示
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 装饰性波浪 -->
+        <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-none rotate-180">
+            <svg class="relative block w-[calc(100%+1.3px)] h-[60px]" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="fill-slate-50"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- 4. 合作伙伴/技术支持 Logobar -->
+    <section class="py-10 bg-slate-50 border-b border-slate-200">
+        <div class="container mx-auto px-6">
+            <p class="text-center text-slate-400 text-sm font-bold uppercase tracking-wider mb-8">技术生态合作伙伴</p>
+            <div class="flex flex-wrap justify-center items-center gap-8 md:gap-16 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
+                <!-- 模拟 Logo -->
+                <div class="text-2xl font-bold flex items-center gap-2 text-slate-700"><i class="fa-brands fa-aws text-orange-500"></i> AWS IoT</div>
+                <div class="text-2xl font-bold flex items-center gap-2 text-slate-700"><i class="fa-brands fa-google text-blue-500"></i> Cloud</div>
+                <div class="text-2xl font-bold flex items-center gap-2 text-slate-700"><i class="fa-solid fa-microchip text-brand-600"></i> ARM</div>
+                <div class="text-2xl font-bold flex items-center gap-2 text-slate-700"><i class="fa-brands fa-docker text-blue-600"></i> Docker</div>
+                <div class="text-2xl font-bold flex items-center gap-2 text-slate-700"><i class="fa-solid fa-satellite-dish text-purple-600"></i> 5G Link</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. 简介模块 (左图右文) -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <div class="w-full lg:w-1/2 relative" data-aos="fade-right">
+                    <div class="absolute -top-4 -left-4 w-24 h-24 bg-brand-100 rounded-full z-0"></div>
+                    <img src="https://picsum.photos/seed/office/800/600" alt="About 天津欣博 TJ XINBO" class="relative z-10 rounded-2xl shadow-2xl">
+                    <div class="absolute -bottom-6 -right-6 bg-white p-6 rounded-xl shadow-lg z-20 border-l-4 border-brand-500 hidden md:block">
+                        <p class="text-brand-600 font-bold text-4xl">5年+</p>
+                        <p class="text-slate-500 text-sm">行业深耕经验</p>
+                    </div>
+                </div>
+                <div class="w-full lg:w-1/2" data-aos="fade-left">
+                    <h3 class="text-brand-600 font-bold uppercase tracking-widest mb-2">关于天津市欣博网络科技有限公司</h3>
+                    <h2 class="text-4xl font-bold text-slate-800 mb-6">连接物理世界与数字未来的桥梁</h2>
+                    <p class="text-slate-600 leading-relaxed mb-6">
+                        天津市欣博网络科技有限公司坐落于中国，是一家专注于物联网（IoT）技术研发与应用的高科技企业。
+                        我们深信，数据的价值在于流动与计算。
+                    </p>
+                    <p class="text-slate-600 leading-relaxed mb-8">
+                        通过自主研发的边缘网关与云平台，我们帮助制造、农业、物流等传统行业打破信息孤岛，实现设备互联、数据互通，
+                        为企业的数字化转型提供强有力的技术底座。
+                    </p>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded bg-brand-50 flex items-center justify-center text-brand-600 shrink-0">
+                                <i class="fa-solid fa-code"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-800">自主研发</h4>
+                                <p class="text-sm text-slate-500">拥有核心知识产权</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded bg-brand-50 flex items-center justify-center text-brand-600 shrink-0">
+                                <i class="fa-solid fa-users-gear"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-800">专业团队</h4>
+                                <p class="text-sm text-slate-500">全栈工程师护航</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. 核心价值卡片 (Grid) -->
+    <section class="py-20 bg-slate-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 max-w-3xl mx-auto">
+                <h2 class="text-3xl font-bold text-slate-800 mb-4">为什么选择我们？</h2>
+                <p class="text-slate-500">在这个万物互联的时代，我们提供的不只是硬件，而是从感知到决策的完整闭环。</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl hover-lift transition-all border border-slate-100 group" data-aos="fade-up" data-aos-delay="0">
+                    <div class="w-14 h-14 bg-blue-50 rounded-xl flex items-center justify-center text-blue-500 text-2xl mb-6 group-hover:bg-blue-500 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-3">极速部署</h3>
+                    <p class="text-slate-500 leading-relaxed">
+                        采用模块化设计与低代码平台，将传统数月的物联网项目实施周期缩短至数周，让投资回报更快见效。
+                    </p>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl hover-lift transition-all border border-slate-100 group" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-14 h-14 bg-green-50 rounded-xl flex items-center justify-center text-green-500 text-2xl mb-6 group-hover:bg-green-500 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-3">数据安全</h3>
+                    <p class="text-slate-500 leading-relaxed">
+                        银行级的数据加密传输协议，支持私有化部署，确保您的核心商业数据完全掌握在自己手中，无后顾之忧。
+                    </p>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl hover-lift transition-all border border-slate-100 group" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-14 h-14 bg-purple-50 rounded-xl flex items-center justify-center text-purple-500 text-2xl mb-6 group-hover:bg-purple-500 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-infinity"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-3">高扩展性</h3>
+                    <p class="text-slate-500 leading-relaxed">
+                        兼容 95% 以上的主流工业协议（Modbus, OPC UA等），系统架构灵活，随业务增长无缝扩容。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. 统计数据条 -->
+    <section class="py-16 bg-brand-800 relative overflow-hidden">
+        <!-- 装饰背景 -->
+        <div class="absolute top-0 left-0 w-full h-full opacity-10">
+            <i class="fa-solid fa-network-wired text-9xl absolute -top-10 -left-10 text-white"></i>
+            <i class="fa-solid fa-microchip text-9xl absolute -bottom-10 -right-10 text-white"></i>
+        </div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center text-white">
+                <div data-aos="zoom-in">
+                    <div class="text-4xl md:text-5xl font-bold mb-2">500+</div>
+                    <div class="text-brand-200 text-sm uppercase tracking-wider">交付项目</div>
+                </div>
+                <div data-aos="zoom-in" data-aos-delay="100">
+                    <div class="text-4xl md:text-5xl font-bold mb-2">30+</div>
+                    <div class="text-brand-200 text-sm uppercase tracking-wider">技术专利</div>
+                </div>
+                <div data-aos="zoom-in" data-aos-delay="200">
+                    <div class="text-4xl md:text-5xl font-bold mb-2">10w+</div>
+                    <div class="text-brand-200 text-sm uppercase tracking-wider">在线设备</div>
+                </div>
+                <div data-aos="zoom-in" data-aos-delay="300">
+                    <div class="text-4xl md:text-5xl font-bold mb-2">24h</div>
+                    <div class="text-brand-200 text-sm uppercase tracking-wider">全天候响应</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. 解决方案标题 -->
+    <section id="solutions" class="pt-20 bg-white text-center">
+        <h3 class="text-brand-600 font-bold uppercase tracking-widest mb-2">Our Solutions</h3>
+        <h2 class="text-4xl font-bold text-slate-800">全场景行业解决方案</h2>
+        <div class="w-20 h-1.5 bg-brand-500 mx-auto mt-6 rounded-full"></div>
+    </section>
+
+    <!-- 9. 解决方案一：智慧工厂 (布局 A) -->
+    <section class="py-16 bg-white overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center gap-12 group">
+                <div class="w-full md:w-1/2 overflow-hidden rounded-2xl shadow-lg relative" data-aos="fade-right">
+                    <div class="absolute inset-0 bg-brand-900/20 group-hover:bg-transparent transition-all z-10"></div>
+                    <img src="https://picsum.photos/seed/factory/800/500" class="w-full transition-transform duration-700 group-hover:scale-110" alt="Smart Factory">
+                </div>
+                <div class="w-full md:w-1/2" data-aos="fade-left">
+                    <div class="flex items-center gap-4 mb-4">
+                        <span class="bg-brand-100 text-brand-800 px-3 py-1 rounded-full text-xs font-bold">Industry 4.0</span>
+                        <div class="h-px bg-slate-200 flex-grow"></div>
+                    </div>
+                    <h3 class="text-3xl font-bold text-slate-800 mb-4">工业互联与智能制造</h3>
+                    <p class="text-slate-500 mb-6 leading-relaxed">
+                        针对离散型制造企业，提供设备状态实时监控、OEE 效能分析及预测性维护方案。
+                        打通 PLC 到 ERP 的数据链路，消除生产黑箱。
+                    </p>
+                    <ul class="space-y-3 mb-8 text-slate-600">
+                        <li class="flex items-center"><i class="fa-solid fa-check-circle text-brand-500 mr-3"></i> 生产进度可视化看板</li>
+                        <li class="flex items-center"><i class="fa-solid fa-check-circle text-brand-500 mr-3"></i> 能源消耗自动统计</li>
+                        <li class="flex items-center"><i class="fa-solid fa-check-circle text-brand-500 mr-3"></i> 机器视觉质量检测</li>
+                    </ul>
+                    <a href="#" class="text-brand-600 font-bold border-b-2 border-brand-200 hover:border-brand-600 transition-colors pb-1">查看详细案例</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. 解决方案二：智慧农业 (布局 B) -->
+    <section class="py-16 bg-slate-50 overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row-reverse items-center gap-12 group">
+                <div class="w-full md:w-1/2 overflow-hidden rounded-2xl shadow-lg relative" data-aos="fade-left">
+                    <div class="absolute inset-0 bg-green-900/20 group-hover:bg-transparent transition-all z-10"></div>
+                    <img src="https://picsum.photos/seed/farm/800/500" class="w-full transition-transform duration-700 group-hover:scale-110" alt="Smart Agriculture">
+                </div>
+                <div class="w-full md:w-1/2" data-aos="fade-right">
+                    <div class="flex items-center gap-4 mb-4">
+                        <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-bold">Smart Agri</span>
+                        <div class="h-px bg-slate-200 flex-grow"></div>
+                    </div>
+                    <h3 class="text-3xl font-bold text-slate-800 mb-4">精准农业与环境监测</h3>
+                    <p class="text-slate-500 mb-6 leading-relaxed">
+                        利用各类环境传感器（温湿度、土壤pH、光照），结合自动灌溉控制系统，
+                        实现农作物的科学种植与精细化管理，大幅降低人力成本。
+                    </p>
+                    <ul class="space-y-3 mb-8 text-slate-600">
+                        <li class="flex items-center"><i class="fa-solid fa-check-circle text-green-500 mr-3"></i> 大棚环境自动调控</li>
+                        <li class="flex items-center"><i class="fa-solid fa-check-circle text-green-500 mr-3"></i> 水肥一体化智能灌溉</li>
+                        <li class="flex items-center"><i class="fa-solid fa-check-circle text-green-500 mr-3"></i> 农产品溯源系统</li>
+                    </ul>
+                    <a href="#" class="text-brand-600 font-bold border-b-2 border-brand-200 hover:border-brand-600 transition-colors pb-1">查看详细案例</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 11. 解决方案三：智慧园区 (布局 A) -->
+    <section class="py-16 bg-white overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center gap-12 group">
+                <div class="w-full md:w-1/2 overflow-hidden rounded-2xl shadow-lg relative" data-aos="fade-right">
+                    <div class="absolute inset-0 bg-blue-900/20 group-hover:bg-transparent transition-all z-10"></div>
+                    <img src="https://picsum.photos/seed/city/800/500" class="w-full transition-transform duration-700 group-hover:scale-110" alt="Smart Park">
+                </div>
+                <div class="w-full md:w-1/2" data-aos="fade-left">
+                    <div class="flex items-center gap-4 mb-4">
+                        <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-xs font-bold">IoT Park</span>
+                        <div class="h-px bg-slate-200 flex-grow"></div>
+                    </div>
+                    <h3 class="text-3xl font-bold text-slate-800 mb-4">智慧园区与楼宇管理</h3>
+                    <p class="text-slate-500 mb-6 leading-relaxed">
+                        整合安防、消防、照明及能源管理系统，打造绿色、安全、高效的现代园区。
+                        支持数字孪生大屏展示，一张图管理整个园区。
+                    </p>
+                    <ul class="space-y-3 mb-8 text-slate-600">
+                        <li class="flex items-center"><i class="fa-solid fa-check-circle text-blue-500 mr-3"></i> 智能水电表远程抄表</li>
+                        <li class="flex items-center"><i class="fa-solid fa-check-circle text-blue-500 mr-3"></i> 智慧停车诱导</li>
+                        <li class="flex items-center"><i class="fa-solid fa-check-circle text-blue-500 mr-3"></i> 危险区域入侵报警</li>
+                    </ul>
+                    <a href="#" class="text-brand-600 font-bold border-b-2 border-brand-200 hover:border-brand-600 transition-colors pb-1">查看详细案例</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 12. 硬件产品展示 (Swiper Concept) -->
+    <section id="products" class="py-20 bg-slate-900 text-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-4">核心硬件产品</h2>
+                <p class="text-slate-400">自主研发，边缘智能，稳定可靠</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Product 1 -->
+                <div class="bg-slate-800 rounded-xl overflow-hidden border border-slate-700 hover:border-brand-500 transition-all group">
+                    <div class="h-48 bg-slate-700 flex items-center justify-center relative overflow-hidden">
+                         <!-- 模拟产品图 -->
+                        <div class="w-32 h-20 border-2 border-brand-400 rounded-lg relative z-10 bg-slate-800 shadow-[0_0_20px_rgba(20,184,166,0.3)] group-hover:scale-110 transition-transform flex items-center justify-center text-xs text-brand-400">
+                            ZN-Gateway Pro
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-800 to-transparent"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">工业边缘计算网关</h3>
+                        <p class="text-sm text-slate-400 mb-4">支持Modbus/PLC协议解析，内置Python运行环境，支持断点续传。</p>
+                        <button class="w-full py-2 border border-slate-600 rounded hover:bg-brand-600 hover:border-brand-600 transition-colors">查看参数</button>
+                    </div>
+                </div>
+                <!-- Product 2 -->
+                <div class="bg-slate-800 rounded-xl overflow-hidden border border-slate-700 hover:border-brand-500 transition-all group">
+                    <div class="h-48 bg-slate-700 flex items-center justify-center relative overflow-hidden">
+                        <div class="w-16 h-24 border-2 border-brand-400 rounded-lg relative z-10 bg-slate-800 shadow-[0_0_20px_rgba(20,184,166,0.3)] group-hover:scale-110 transition-transform flex items-center justify-center text-xs text-brand-400">
+                            DTU 4G
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-800 to-transparent"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">4G Cat.1 数传终端</h3>
+                        <p class="text-sm text-slate-400 mb-4">低功耗设计，适用无宽带网络环境，广泛用于水利、环保监测。</p>
+                        <button class="w-full py-2 border border-slate-600 rounded hover:bg-brand-600 hover:border-brand-600 transition-colors">查看参数</button>
+                    </div>
+                </div>
+                <!-- Product 3 -->
+                <div class="bg-slate-800 rounded-xl overflow-hidden border border-slate-700 hover:border-brand-500 transition-all group">
+                    <div class="h-48 bg-slate-700 flex items-center justify-center relative overflow-hidden">
+                        <div class="w-24 h-24 rounded-full border-2 border-brand-400 relative z-10 bg-slate-800 shadow-[0_0_20px_rgba(20,184,166,0.3)] group-hover:scale-110 transition-transform flex items-center justify-center text-xs text-brand-400">
+                            Sensor Hub
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-800 to-transparent"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">无线传感器节点</h3>
+                        <p class="text-sm text-slate-400 mb-4">LoRaWAN/NB-IoT 协议，电池供电续航3年以上，IP67防水。</p>
+                        <button class="w-full py-2 border border-slate-600 rounded hover:bg-brand-600 hover:border-brand-600 transition-colors">查看参数</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 13. 技术栈 (Icon Cloud) -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-center text-2xl font-bold text-slate-800 mb-12">全栈技术能力</h2>
+            <div class="grid grid-cols-2 md:grid-cols-6 gap-8 text-center">
+                <div class="p-4 rounded-lg bg-slate-50 hover:bg-slate-100 transition">
+                    <i class="fa-brands fa-python text-4xl text-yellow-500 mb-2"></i>
+                    <div class="text-sm font-bold text-slate-600">Python</div>
+                </div>
+                <div class="p-4 rounded-lg bg-slate-50 hover:bg-slate-100 transition">
+                    <i class="fa-brands fa-golang text-4xl text-cyan-500 mb-2"></i>
+                    <div class="text-sm font-bold text-slate-600">GoLang</div>
+                </div>
+                <div class="p-4 rounded-lg bg-slate-50 hover:bg-slate-100 transition">
+                    <i class="fa-brands fa-vuejs text-4xl text-green-500 mb-2"></i>
+                    <div class="text-sm font-bold text-slate-600">Vue.js</div>
+                </div>
+                <div class="p-4 rounded-lg bg-slate-50 hover:bg-slate-100 transition">
+                    <i class="fa-solid fa-database text-4xl text-blue-500 mb-2"></i>
+                    <div class="text-sm font-bold text-slate-600">InfluxDB</div>
+                </div>
+                <div class="p-4 rounded-lg bg-slate-50 hover:bg-slate-100 transition">
+                    <i class="fa-solid fa-server text-4xl text-slate-700 mb-2"></i>
+                    <div class="text-sm font-bold text-slate-600">Linux</div>
+                </div>
+                <div class="p-4 rounded-lg bg-slate-50 hover:bg-slate-100 transition">
+                    <i class="fa-solid fa-microchip text-4xl text-red-500 mb-2"></i>
+                    <div class="text-sm font-bold text-slate-600">STM32</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 14. 客户见证 (Carousel Layout) -->
+    <section class="py-20 bg-brand-50">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center text-slate-800 mb-12">客户评价</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-8 rounded-xl shadow-sm border border-brand-100 relative">
+                    <i class="fa-solid fa-quote-left text-4xl text-brand-100 absolute top-4 left-4"></i>
+                    <p class="text-slate-600 italic mb-6 relative z-10 pl-4">
+                        "我们的技术团队非常专业。他们不仅解决了我们老旧设备的数据采集难题，
+                        还为我们定制了非常直观的管理大屏，现在管理层可以随时随地掌握生产进度。"
+                    </p>
+                    <div class="flex items-center gap-4 border-t pt-4">
+                        <img src="https://picsum.photos/seed/user1/50/50" class="rounded-full w-12 h-12" alt="User">
+                        <div>
+                            <div class="font-bold text-slate-800">张总</div>
+                            <div class="text-xs text-slate-500">某汽车零部件制造厂 总经理</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-sm border border-brand-100 relative">
+                    <i class="fa-solid fa-quote-left text-4xl text-brand-100 absolute top-4 left-4"></i>
+                    <p class="text-slate-600 italic mb-6 relative z-10 pl-4">
+                        "智慧农业项目让我们的大棚管理效率提升了50%。传感器非常稳定，
+                        APP报警功能也很实用，再也不用担心半夜温度突变冻坏苗子了。"
+                    </p>
+                    <div class="flex items-center gap-4 border-t pt-4">
+                        <img src="https://picsum.photos/seed/user2/50/50" class="rounded-full w-12 h-12" alt="User">
+                        <div>
+                            <div class="font-bold text-slate-800">刘站长</div>
+                            <div class="text-xs text-slate-500">绿色蔬菜示范基地 负责人</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 15. 服务流程 (Step Line) -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-center text-3xl font-bold text-slate-800 mb-16">服务流程</h2>
+            <div class="relative flex flex-col md:flex-row justify-between items-center gap-8">
+                <!-- Line -->
+                <div class="hidden md:block absolute top-1/2 left-0 w-full h-1 bg-slate-100 -z-0"></div>
+                
+                <!-- Steps -->
+                <div class="bg-white p-4 relative z-10 text-center" data-aos="fade-up" data-aos-delay="0">
+                    <div class="w-16 h-16 bg-brand-500 text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4 shadow-lg shadow-brand-500/30">1</div>
+                    <h4 class="font-bold text-slate-800">需求沟通</h4>
+                    <p class="text-xs text-slate-500 mt-2">现场调研与痛点分析</p>
+                </div>
+                <div class="bg-white p-4 relative z-10 text-center" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 bg-white border-2 border-brand-500 text-brand-500 rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">2</div>
+                    <h4 class="font-bold text-slate-800">方案设计</h4>
+                    <p class="text-xs text-slate-500 mt-2">架构蓝图与原型确认</p>
+                </div>
+                <div class="bg-white p-4 relative z-10 text-center" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-16 h-16 bg-white border-2 border-brand-500 text-brand-500 rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">3</div>
+                    <h4 class="font-bold text-slate-800">系统开发</h4>
+                    <p class="text-xs text-slate-500 mt-2">软硬件集成与测试</p>
+                </div>
+                <div class="bg-white p-4 relative z-10 text-center" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-16 h-16 bg-white border-2 border-brand-500 text-brand-500 rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">4</div>
+                    <h4 class="font-bold text-slate-800">部署交付</h4>
+                    <p class="text-xs text-slate-500 mt-2">现场实施与培训</p>
+                </div>
+                <div class="bg-white p-4 relative z-10 text-center" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-16 h-16 bg-white border-2 border-brand-500 text-brand-500 rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">5</div>
+                    <h4 class="font-bold text-slate-800">运维支持</h4>
+                    <p class="text-xs text-slate-500 mt-2">7*24小时技术保障</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 16. FAQ 常见问题 -->
+    <section class="py-16 bg-slate-50">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <h2 class="text-3xl font-bold text-center text-slate-800 mb-10">常见问题</h2>
+            <div class="space-y-4">
+                <details class="bg-white rounded-lg shadow-sm group">
+                    <summary class="p-6 cursor-pointer font-bold text-slate-700 list-none flex justify-between items-center hover:text-brand-600">
+                        我们的物联网方案需要多长的实施周期？
+                        <span class="text-brand-500 transition-transform group-open:rotate-180"><i class="fa-solid fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="p-6 pt-0 text-slate-600 leading-relaxed border-t border-slate-100 mt-4">
+                        这取决于项目的复杂程度。标准化的数据采集监控系统通常在 1-2 周内完成部署。涉及定制化开发的大型项目，通常需要 1-3 个月的周期。我们在需求调研阶段会提供详细的项目时间表。
+                    </div>
+                </details>
+                <details class="bg-white rounded-lg shadow-sm group">
+                    <summary class="p-6 cursor-pointer font-bold text-slate-700 list-none flex justify-between items-center hover:text-brand-600">
+                        如果现场没有宽带网络，可以使用你们的设备吗？
+                        <span class="text-brand-500 transition-transform group-open:rotate-180"><i class="fa-solid fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="p-6 pt-0 text-slate-600 leading-relaxed border-t border-slate-100 mt-4">
+                        当然可以。我们的网关设备支持 4G/5G 全网通模块。对于偏远地区或布线困难的场景，我们还可以采用 LoRa 或 NB-IoT 等低功耗广域网技术进行无线传输。
+                    </div>
+                </details>
+                <details class="bg-white rounded-lg shadow-sm group">
+                    <summary class="p-6 cursor-pointer font-bold text-slate-700 list-none flex justify-between items-center hover:text-brand-600">
+                        你们提供售后服务吗？
+                        <span class="text-brand-500 transition-transform group-open:rotate-180"><i class="fa-solid fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="p-6 pt-0 text-slate-600 leading-relaxed border-t border-slate-100 mt-4">
+                        我们提供 1 年的免费质保和远程技术支持。质保期满后，您可以选择签订运维服务合同，享受定期巡检、软件升级和优先故障处理服务。
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- 17. 视觉分割图 (CTA Background) -->
+    <section class="py-24 bg-brand-900 relative overflow-hidden flex items-center justify-center text-center">
+        <img src="https://picsum.photos/seed/code/1920/600" alt="CTA BG" class="absolute inset-0 w-full h-full object-cover opacity-20 mix-blend-overlay">
+        <div class="relative z-10 container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-white mb-6">准备好升级您的业务了吗？</h2>
+            <p class="text-brand-100 text-lg mb-8 max-w-2xl mx-auto">
+                联系我们的物联网专家，获取免费的咨询服务和定制化解决方案建议书。
+            </p>
+            <a href="#contact" class="px-10 py-4 bg-accent-500 hover:bg-accent-600 text-white font-bold rounded-full shadow-2xl transition-transform hover:-translate-y-1 inline-block">
+                立即开始项目
+            </a>
+        </div>
+    </section>
+
+    <!-- 18. 联系我们 & 地图布局 -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row gap-12 bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-100">
+                <!-- 左侧：联系表单 -->
+                <div class="w-full md:w-1/2 p-8 md:p-12">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-6">发送留言</h3>
+                    <form class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-2">姓名</label>
+                            <input type="text" class="w-full px-4 py-3 rounded-lg bg-slate-50 border border-slate-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none transition" placeholder="怎么称呼您？">
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-2">电话</label>
+                                <input type="tel" class="w-full px-4 py-3 rounded-lg bg-slate-50 border border-slate-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none transition" placeholder="您的联系电话">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-2">邮箱</label>
+                                <input type="email" class="w-full px-4 py-3 rounded-lg bg-slate-50 border border-slate-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none transition" placeholder="您的电子邮箱">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-2">需求描述</label>
+                            <textarea rows="4" class="w-full px-4 py-3 rounded-lg bg-slate-50 border border-slate-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none transition" placeholder="请简要描述您的项目需求..."></textarea>
+                        </div>
+                        <button type="button" onclick="alert('感谢您的提交，我们会尽快联系您！')" class="w-full py-4 bg-brand-800 text-white font-bold rounded-lg hover:bg-brand-900 transition-colors">
+                            发送消息
+                        </button>
+                    </form>
+                </div>
+
+                <!-- 右侧：联系信息 (深色背景) -->
+                <div class="w-full md:w-1/2 bg-slate-900 text-white p-8 md:p-12 flex flex-col justify-center relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-brand-500 rounded-full blur-3xl opacity-20 -mr-20 -mt-20"></div>
+                    
+                    <h3 class="text-2xl font-bold mb-8 relative z-10">联系方式</h3>
+                    <div class="space-y-8 relative z-10">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded bg-white/10 flex items-center justify-center text-brand-400 shrink-0">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">公司地址</h4>
+                                <p class="text-slate-400 text-sm leading-relaxed">
+                                    天津市津南区辛庄镇津沽公路与梨双路交口南侧月星家居广场1-1-325
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded bg-white/10 flex items-center justify-center text-brand-400 shrink-0">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">电子邮箱</h4>
+                                <p class="text-slate-400 text-sm">dev@tjxinbo.casa</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded bg-white/10 flex items-center justify-center text-brand-400 shrink-0">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">联系电话</h4>
+                                <p class="text-slate-400 text-sm text-2xl font-mono">17892573867</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 简单的地图占位 (用图片代替) -->
+                    <div class="mt-8 rounded-lg overflow-hidden h-40 border border-slate-700 relative group">
+                        <img src="https://picsum.photos/seed/map/600/300" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition-opacity" alt="Map">
+                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                            <span class="bg-black/70 px-4 py-1 rounded text-xs">查看地图导航</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 19. 底部 Footer -->
+    <footer class="bg-white border-t border-slate-200 pt-16 pb-8">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <!-- Brand -->
+                <div class="col-span-1 md:col-span-1">
+                    <div class="flex items-center gap-2 mb-6">
+                        <div class="w-8 h-8 bg-brand-600 rounded flex items-center justify-center text-white text-sm">
+                            <i class="fa-solid fa-network-wired"></i>
+                        </div>
+                        <span class="text-xl font-bold text-slate-800">天津市欣博网络科技有限公司</span>
+                    </div>
+                    <p class="text-slate-500 text-sm mb-6 leading-relaxed">
+                        专注物联网技术研发，为企业提供可靠的工业互联网与数字化转型解决方案。
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 hover:bg-brand-500 hover:text-white transition-colors"><i class="fa-brands fa-weixin"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 hover:bg-brand-500 hover:text-white transition-colors"><i class="fa-brands fa-weibo"></i></a>
+                    </div>
+                </div>
+
+                <!-- Links -->
+                <div>
+                    <h4 class="font-bold text-slate-800 mb-6">解决方案</h4>
+                    <ul class="space-y-3 text-sm text-slate-500">
+                        <li><a href="#" class="hover:text-brand-600 transition">工业互联网</a></li>
+                        <li><a href="#" class="hover:text-brand-600 transition">智慧城市</a></li>
+                        <li><a href="#" class="hover:text-brand-600 transition">智慧农业</a></li>
+                        <li><a href="#" class="hover:text-brand-600 transition">能源管理</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-slate-800 mb-6">公司</h4>
+                    <ul class="space-y-3 text-sm text-slate-500">
+                        <li><a href="#" class="hover:text-brand-600 transition">关于我们</a></li>
+                        <li><a href="#" class="hover:text-brand-600 transition">加入我们</a></li>
+                        <li><a href="#" class="hover:text-brand-600 transition">新闻动态</a></li>
+                        <li><a href="#" class="hover:text-brand-600 transition">合作伙伴</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Footer -->
+                <div>
+                    <h4 class="font-bold text-slate-800 mb-6">订阅动态</h4>
+                    <p class="text-xs text-slate-500 mb-4">获取最新的行业白皮书与技术资讯</p>
+                    <div class="flex">
+                        <input type="text" placeholder="您的邮箱" class="bg-slate-50 border border-slate-200 rounded-l px-3 py-2 text-sm w-full focus:outline-none focus:border-brand-500">
+                        <button class="bg-brand-600 text-white px-4 py-2 rounded-r hover:bg-brand-700 text-sm font-bold">订阅</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-100 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-slate-400">
+                <p>&copy; 2024 天津市欣博网络科技有限公司 版权所有.</p>
+                <div class="flex gap-6 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-brand-600">隐私政策</a>
+                    <a href="#" class="hover:text-brand-600">服务条款</a>
+                    <a href="#" class="hover:text-brand-600">网站地图</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Init Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100
+        });
+    </script>
+</body>
+</html>
